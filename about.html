@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Nova Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nova: {
+                            blue: '#2563eb',
+                            dark: '#1e293b',
+                            light: '#f8fafc',
+                            gray: '#64748b',
+                            green: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #e2e8f0; transform: translateX(-50%); z-index: 0; }
+        .timeline-dot { width: 16px; height: 16px; background: white; border: 4px solid #cbd5e1; border-radius: 50%; position: absolute; left: 50%; top: 24px; transform: translateX(-50%); z-index: 10; transition: all 0.3s; }
+        .timeline-item:hover .timeline-dot { border-color: #2563eb; background: #2563eb; }
+        
+        /* Modal Animation */
+        #team-modal { transition: opacity 0.3s ease; }
+        #team-modal.hidden { opacity: 0; pointer-events: none; }
+        #team-modal.flex { opacity: 1; pointer-events: auto; }
+    </style>
+</head>
+<body class="font-sans text-nova-dark bg-white antialiased">
+
+    <nav class="fixed w-full z-50 top-0 bg-white border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight text-nova-blue">
+                <i class="fa-solid fa-layer-group"></i> NOVA.
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-nova-gray">
+                <li><a href="index.html" class="hover:text-nova-blue transition">Home</a></li>
+                <li><a href="about.html" class="text-nova-blue">About</a></li>
+                <li><a href="services.html" class="hover:text-nova-blue transition">Services</a></li>
+                <li><a href="work.html" class="hover:text-nova-blue transition">Portfolio</a></li>
+                <li><a href="pricing.html" class="hover:text-nova-blue transition">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nova-blue transition">Insights</a></li>
+            </ul>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="contact.html" class="px-6 py-2.5 bg-nova-blue text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+                    Get Proposal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6 bg-nova-light border-b border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-nova-blue font-bold text-sm bg-blue-50 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block">Since 2020</span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-8 leading-tight">
+                Building the Infrastructure of <br> <span class="text-nova-blue">Digital Bangladesh.</span>
+            </h1>
+            <p class="text-lg text-nova-gray leading-relaxed mb-12 max-w-2xl mx-auto">
+                Nova Strategy is a registered digital consultancy firm based in Dhaka. We bridge the gap between traditional business values and modern technology.
+            </p>
+        </div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-center border-t border-gray-200 pt-12">
+            <div>
+                <p class="text-4xl font-bold text-slate-900 mb-2">5+</p>
+                <p class="text-sm font-semibold text-nova-gray uppercase">Years of Operation</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-slate-900 mb-2">150+</p>
+                <p class="text-sm font-semibold text-nova-gray uppercase">Enterprise Clients</p>
+            </div>
+            <div>
+                <p class="text-4xl font-bold text-slate-900 mb-2">45</p>
+                <p class="text-sm font-semibold text-nova-gray uppercase">Full-Time Experts</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <div class="absolute -top-4 -left-4 w-24 h-24 bg-blue-50 rounded-full z-0"></div>
+                <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-green-50 rounded-full z-0"></div>
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800" class="relative z-10 rounded-2xl shadow-xl border border-gray-100" alt="Office Discussion">
+            </div>
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-8">Our Purpose.</h2>
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center text-nova-blue"><i class="fa-solid fa-bullseye"></i></div>
+                            <h3 class="text-xl font-bold text-slate-900">Our Mission</h3>
+                        </div>
+                        <p class="text-nova-gray leading-relaxed">
+                            To empower Bangladeshi SMEs and corporations with transparent, data-driven digital tools that drive measurable revenue growth, not just vanity metrics.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600"><i class="fa-solid fa-eye"></i></div>
+                            <h3 class="text-xl font-bold text-slate-900">Our Vision</h3>
+                        </div>
+                        <p class="text-nova-gray leading-relaxed">
+                            To be the most trusted digital partner in South Asia, contributing significantly to the "Smart Bangladesh 2041" initiative through technological enablement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-light">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Our History</h2>
+                <p class="text-nova-gray mt-4">A legacy of consistent growth.</p>
+            </div>
+            
+            <div class="relative space-y-12">
+                <div class="timeline-line hidden md:block"></div>
+
+                <div class="timeline-item relative grid md:grid-cols-2 gap-8 md:gap-16">
+                    <div class="md:text-right">
+                        <span class="text-nova-blue font-bold text-xl">2020</span>
+                        <h4 class="font-bold text-slate-900 text-lg mt-1">Inception</h4>
+                        <p class="text-sm text-nova-gray mt-2">Founded during the pandemic to help local retailers survive by moving online. Started with 3 employees in Mirpur.</p>
+                    </div>
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="hidden md:block"></div>
+                </div>
+
+                <div class="timeline-item relative grid md:grid-cols-2 gap-8 md:gap-16">
+                    <div class="hidden md:block"></div>
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div>
+                        <span class="text-nova-blue font-bold text-xl">2022</span>
+                        <h4 class="font-bold text-slate-900 text-lg mt-1">Expansion</h4>
+                        <p class="text-sm text-nova-gray mt-2">Moved to Banani. Reached 50 active clients. Registered as a Limited Company (Ltd). Obtained BASIS membership.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item relative grid md:grid-cols-2 gap-8 md:gap-16">
+                    <div class="md:text-right">
+                        <span class="text-nova-blue font-bold text-xl">2024</span>
+                        <h4 class="font-bold text-slate-900 text-lg mt-1">Corporate HQ</h4>
+                        <p class="text-sm text-nova-gray mt-2">Relocated to Gulshan 1. Launched proprietary "Nova Analytics" dashboard. Partnered with Google & Meta.</p>
+                    </div>
+                    <div class="timeline-dot hidden md:block"></div>
+                    <div class="hidden md:block"></div>
+                </div>
+
+                <div class="timeline-item relative grid md:grid-cols-2 gap-8 md:gap-16">
+                    <div class="hidden md:block"></div>
+                    <div class="timeline-dot hidden md:block" style="background: #2563eb; border-color: #2563eb;"></div>
+                    <div>
+                        <span class="text-green-600 font-bold text-xl">2026</span>
+                        <h4 class="font-bold text-slate-900 text-lg mt-1">Scaling Up</h4>
+                        <p class="text-sm text-nova-gray mt-2">Serving 150+ corporate clients. Launching software division for custom ERP solutions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6">Corporate Compliance</h2>
+                    <p class="text-nova-gray mb-8">
+                        We operate with full transparency and legal adherence in Bangladesh. We are a tax-compliant entity committed to ethical business practices.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Trade License</p>
+                            <p class="font-mono text-sm font-bold text-slate-900">TRAD/DSCC/002345/2021</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">BASIS Membership</p>
+                            <p class="font-mono text-sm font-bold text-slate-900">G987</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">TIN / BIN</p>
+                            <p class="font-mono text-sm font-bold text-slate-900">Available on Request</p>
+                        </div>
+                        <div class="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                            <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">Incorp. Cert.</p>
+                            <p class="font-mono text-sm font-bold text-slate-900">C-156789</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-2xl text-center border border-gray-100">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/BASIS_Logo.svg/1200px-BASIS_Logo.svg.png" alt="BASIS Logo" class="h-16 mx-auto mb-6 opacity-80">
+                    <p class="text-sm font-semibold text-slate-700">Proud Member of Bangladesh Association of Software and Information Services (BASIS)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Leadership Team</h2>
+                <p class="text-nova-gray mt-4">Guided by industry veterans.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition cursor-pointer group" onclick="openModal('tanvir')">
+                    <div class="mb-6 rounded-lg overflow-hidden h-64">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Tanvir Ahmed</h3>
+                    <p class="text-sm text-nova-blue font-semibold mb-3">CEO & Founder</p>
+                    <p class="text-xs text-gray-500">Ex-Grameenphone. 12+ Years in Digital Strategy.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition cursor-pointer group" onclick="openModal('sarah')">
+                    <div class="mb-6 rounded-lg overflow-hidden h-64">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Sarah Karim</h3>
+                    <p class="text-sm text-nova-blue font-semibold mb-3">Head of Marketing</p>
+                    <p class="text-xs text-gray-500">MBA from IBA. Specializes in FMCG Branding.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition cursor-pointer group" onclick="openModal('rahim')">
+                    <div class="mb-6 rounded-lg overflow-hidden h-64">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Rahim Uddin</h3>
+                    <p class="text-sm text-nova-blue font-semibold mb-3">CTO</p>
+                    <p class="text-xs text-gray-500">BUET Graduate. Full Stack Architect.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition cursor-pointer group" onclick="openModal('nadia')">
+                    <div class="mb-6 rounded-lg overflow-hidden h-64">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Nadia Islam</h3>
+                    <p class="text-sm text-nova-blue font-semibold mb-3">Creative Director</p>
+                    <p class="text-xs text-gray-500">Award-winning Designer. 8 Years Exp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-dark text-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16">Our Core Values</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center px-4">
+                    <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Integrity</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">We believe in honest reporting. If a campaign isn't working, we tell you why and how we'll fix it. No hidden costs.</p>
+                </div>
+                <div class="text-center px-4">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Innovation</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">The digital landscape in Bangladesh changes fast. We stay ahead of trends like AI and Automation to keep you competitive.</p>
+                </div>
+                <div class="text-center px-4">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Collaboration</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">We view ourselves as an extension of your team, not just a vendor. We align our goals with your business KPIs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">Life at Nova</h2>
+                    <p class="text-nova-gray mt-2">A glimpse inside our Gulshan HQ.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 h-[500px]">
+                <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=400" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=400" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="col-span-2 rounded-2xl overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=800" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-nova-light border-t border-gray-200">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-8">Helping Brands Grow</p>
+            <div class="flex flex-wrap justify-center gap-12 grayscale opacity-60">
+                <span class="text-2xl font-bold text-slate-800">BRAC</span>
+                <span class="text-2xl font-bold text-slate-800">PRAN</span>
+                <span class="text-2xl font-bold text-slate-800">WALTON</span>
+                <span class="text-2xl font-bold text-slate-800">PATHAO</span>
+                <span class="text-2xl font-bold text-slate-800">AARONG</span>
+                <span class="text-2xl font-bold text-slate-800">CITY BANK</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-4xl mx-auto bg-nova-blue rounded-3xl p-12 text-center text-white shadow-2xl shadow-blue-200 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+            <div class="relative z-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Want to join our team?</h2>
+                <p class="text-blue-100 mb-10 text-lg">We are always looking for talented marketers, developers, and designers to join the Nova family.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="contact.html" class="px-8 py-3 bg-white text-nova-blue font-bold rounded-lg hover:bg-blue-50 transition">View Openings</a>
+                    <a href="contact.html" class="px-8 py-3 border border-white text-white font-bold rounded-lg hover:bg-white/10 transition">Internship Program</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-nova-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <i class="fa-solid fa-layer-group text-nova-blue"></i> NOVA.
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Helping Bangladeshi businesses thrive in the digital age. Your trusted partner for growth.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Quick Links</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-white transition">Portfolio</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Services</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Digital Marketing</a></li>
+                    <li><a href="#" class="hover:text-white transition">Web Development</a></li>
+                    <li><a href="#" class="hover:text-white transition">SEO Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Contact</h5>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Level 5, Concord Tower, <br>
+                    Gulshan 1, Dhaka 1212.
+                </p>
+                <p class="text-white font-bold">+880 1700 000 000</p>
+                <p class="text-white font-bold">info@novastrategy.bd</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 Nova Strategy. All Rights Reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="team-modal" class="hidden fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-4 backdrop-blur-sm" onclick="closeModal()">
+        <div class="bg-white w-full max-w-lg rounded-2xl p-8 relative shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-red-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="flex items-center gap-6 mb-6">
+                <img id="modal-img" src="" class="w-20 h-20 rounded-full object-cover border-2 border-nova-blue">
+                <div>
+                    <h3 id="modal-name" class="text-2xl font-bold text-slate-900"></h3>
+                    <p id="modal-role" class="text-nova-blue font-bold text-sm"></p>
+                </div>
+            </div>
+            <p id="modal-bio" class="text-nova-gray leading-relaxed text-sm mb-6"></p>
+            <div class="flex gap-4">
+                <a href="#" class="text-slate-400 hover:text-blue-600 text-xl"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="text-slate-400 hover:text-blue-400 text-xl"><i class="fa-brands fa-twitter"></i></a>
+                <a href="mailto:contact@nova.bd" class="text-slate-400 hover:text-red-500 text-xl"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data for Modal
+        const teamData = {
+            tanvir: {
+                name: "Tanvir Ahmed",
+                role: "CEO & Founder",
+                img: "https://randomuser.me/api/portraits/men/32.jpg",
+                bio: "Tanvir has over 12 years of experience in the Bangladeshi telecom sector. Before founding Nova, he led digital strategy at Grameenphone. He is passionate about helping SMEs scale through technology."
+            },
+            sarah: {
+                name: "Sarah Karim",
+                role: "Head of Marketing",
+                img: "https://randomuser.me/api/portraits/women/44.jpg",
+                bio: "Sarah is an IBA graduate with a knack for consumer psychology. She has managed campaigns for top FMCG brands like Pran and Radhuni, focusing on emotional connection and brand loyalty."
+            },
+            rahim: {
+                name: "Rahim Uddin",
+                role: "CTO",
+                img: "https://randomuser.me/api/portraits/men/85.jpg",
+                bio: "A BUET CSE alumni, Rahim oversees all technical development at Nova. He specializes in scalable web architecture and ensuring data security for our fintech clients."
+            },
+            nadia: {
+                name: "Nadia Islam",
+                role: "Creative Director",
+                img: "https://randomuser.me/api/portraits/women/65.jpg",
+                bio: "Nadia brings color to our logic. With 8 years of design experience, she ensures that every pixel we output meets international standards while resonating with local culture."
+            }
+        };
+
+        function openModal(id) {
+            const data = teamData[id];
+            document.getElementById('modal-name').innerText = data.name;
+            document.getElementById('modal-role').innerText = data.role;
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-bio').innerText = data.bio;
+            document.getElementById('team-modal').classList.remove('hidden');
+            document.getElementById('team-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('team-modal').classList.add('hidden');
+            document.getElementById('team-modal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

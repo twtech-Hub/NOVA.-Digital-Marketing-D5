@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Work | Nova Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nova: {
+                            blue: '#2563eb',
+                            dark: '#1e293b',
+                            light: '#f8fafc',
+                            gray: '#64748b',
+                            green: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .filter-btn.active { background-color: #2563eb; color: white; border-color: #2563eb; }
+        
+        .project-card:hover .overlay { opacity: 1; }
+        .project-card:hover img { transform: scale(1.05); }
+        
+        /* Modal Animation */
+        #project-modal { transition: opacity 0.3s ease; }
+        #project-modal.hidden { opacity: 0; pointer-events: none; }
+        #project-modal.flex { opacity: 1; pointer-events: auto; }
+
+        /* Comparison Slider */
+        .comparison-slider { position: relative; width: 100%; height: 400px; overflow: hidden; }
+        .comparison-item { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; }
+        .comparison-overlay { width: 50%; border-right: 2px solid white; z-index: 10; }
+        .handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-center: center; cursor: ew-resize; z-index: 20; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="font-sans text-nova-dark bg-white antialiased">
+
+    <nav class="fixed w-full z-50 top-0 bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight text-nova-blue">
+                <i class="fa-solid fa-layer-group"></i> NOVA.
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-nova-gray">
+                <li><a href="index.html" class="hover:text-nova-blue transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-nova-blue transition">About</a></li>
+                <li><a href="services.html" class="hover:text-nova-blue transition">Services</a></li>
+                <li><a href="work.html" class="text-nova-blue">Portfolio</a></li>
+                <li><a href="pricing.html" class="hover:text-nova-blue transition">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nova-blue transition">Insights</a></li>
+            </ul>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="contact.html" class="px-6 py-2.5 bg-nova-blue text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+                    Get Proposal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6 bg-nova-light border-b border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-nova-blue font-bold text-sm bg-blue-50 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block">Case Studies</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+                Proven Results for <br> <span class="text-nova-blue">Real Businesses.</span>
+            </h1>
+            <p class="text-lg text-nova-gray leading-relaxed max-w-2xl mx-auto">
+                We don't just deliver projects; we deliver growth. Explore how we've helped over 150 Bangladeshi companies scale their operations.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-10 px-6 bg-white sticky top-20 z-30 border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-4">
+            <button onclick="filterProjects('all')" class="filter-btn active px-6 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-600 hover:border-nova-blue transition" id="btn-all">All Projects</button>
+            <button onclick="filterProjects('web')" class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-600 hover:border-nova-blue transition" id="btn-web">Web Dev</button>
+            <button onclick="filterProjects('marketing')" class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-600 hover:border-nova-blue transition" id="btn-marketing">Marketing</button>
+            <button onclick="filterProjects('branding')" class="filter-btn px-6 py-2 rounded-full border border-gray-200 text-sm font-bold text-gray-600 hover:border-nova-blue transition" id="btn-branding">Branding</button>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-nova-light">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="project-grid">
+            
+            <div class="project-card group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer web" onclick="openProject('navana')">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-md">Real Estate</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Navana Real Estate</h3>
+                    <p class="text-sm text-nova-gray mb-4">Corporate website redesign & lead gen portal.</p>
+                    <div class="flex gap-4 border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-xl font-bold text-nova-blue">+45%</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Leads</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-nova-blue">-2s</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Load Time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer marketing" onclick="openProject('pran')">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=600" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-md">FMCG</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Pran Spice Campaign</h3>
+                    <p class="text-sm text-nova-gray mb-4">Digital launch of a new spice line in Sylhet region.</p>
+                    <div class="flex gap-4 border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-xl font-bold text-green-600">3.5M</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Reach</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-green-600">4.2x</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">ROAS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer web" onclick="openProject('unimart')">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=600" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-md">E-Commerce</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Unimart Online</h3>
+                    <p class="text-sm text-nova-gray mb-4">Full stack grocery delivery app with live tracking.</p>
+                    <div class="flex gap-4 border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-xl font-bold text-nova-blue">15k</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Daily Users</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-nova-blue">99.9%</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Uptime</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer branding" onclick="openProject('bistro')">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=600" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-md">Hospitality</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">The Dhaka Bistro</h3>
+                    <p class="text-sm text-nova-gray mb-4">Complete brand identity, menu design, and signage.</p>
+                    <div class="flex gap-4 border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-xl font-bold text-purple-600">New</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Identity</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-purple-600">Top 5</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Foodies Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer marketing" onclick="openProject('pathao')">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-md">Tech</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Pathao Food Promo</h3>
+                    <p class="text-sm text-nova-gray mb-4">Ramadan special discount campaign management.</p>
+                    <div class="flex gap-4 border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-xl font-bold text-green-600">85k</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Orders</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-green-600">-15%</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">CAC</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition cursor-pointer branding" onclick="openProject('apex')">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=600" class="w-full h-full object-cover transition duration-700">
+                    <div class="absolute top-4 right-4 bg-white px-3 py-1 rounded text-xs font-bold text-slate-900 shadow-md">Retail</div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Apex Footwear</h3>
+                    <p class="text-sm text-nova-gray mb-4">Eid Collection visual merchandizing and digital catalog.</p>
+                    <div class="flex gap-4 border-t border-gray-100 pt-4">
+                        <div>
+                            <p class="text-xl font-bold text-purple-600">200+</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Assets Created</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-purple-600">Viral</p>
+                            <p class="text-[10px] text-gray-500 uppercase font-bold">Lookbook</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="text-center mt-16">
+            <button class="px-8 py-3 border border-gray-300 rounded-lg text-sm font-bold text-slate-600 hover:bg-white hover:text-nova-blue transition">Load More Projects</button>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-blue-50 border border-blue-100 rounded-full text-xs font-bold text-nova-blue mb-6">
+                <i class="fa-solid fa-trophy"></i> Featured Case Study
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6">City Bank: Digital Transformation</h2>
+                    <p class="text-lg text-nova-gray mb-8 leading-relaxed">
+                        City Bank needed to modernize their user interface for the 'City Touch' app to attract younger customers. We redesigned the UI/UX and launched a digital awareness campaign.
+                    </p>
+                    <div class="grid grid-cols-3 gap-8 mb-8 border-y border-gray-100 py-8">
+                        <div>
+                            <p class="text-3xl font-bold text-nova-blue">2M+</p>
+                            <p class="text-xs text-gray-500 uppercase mt-1">App Downloads</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-nova-blue">4.8</p>
+                            <p class="text-xs text-gray-500 uppercase mt-1">App Store Rating</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-nova-blue">60%</p>
+                            <p class="text-xs text-gray-500 uppercase mt-1">Increase in signups</p>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="inline-block px-8 py-3 bg-nova-dark text-white font-bold rounded-lg hover:bg-slate-800 transition">Get Similar Results</a>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?q=80&w=800" class="rounded-2xl shadow-2xl border border-gray-200">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg border border-gray-100 max-w-xs hidden md:block">
+                        <p class="text-sm italic text-gray-600">"Nova's team understood the banking regulations perfectly while delivering a world-class design."</p>
+                        <p class="text-xs font-bold text-slate-900 mt-2">- Head of Digital, City Bank</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-light">
+        <div class="max-w-5xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">Visual Upgrades</h2>
+            <p class="text-nova-gray mb-12">Drag the slider to see how we modernize brands.</p>
+            
+            <div class="comparison-slider rounded-2xl shadow-xl border-4 border-white" onmousemove="moveSlider(event)">
+                <div class="comparison-item" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000');"></div>
+                <div class="comparison-item comparison-overlay" id="overlay" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1000'); filter: grayscale(100%);"></div>
+                <div class="handle" id="handle">
+                    <i class="fa-solid fa-arrows-left-right text-gray-400"></i>
+                </div>
+                
+                <div class="absolute top-4 left-4 bg-black/50 text-white px-3 py-1 rounded text-xs font-bold uppercase backdrop-blur-sm z-30">Old Brand</div>
+                <div class="absolute top-4 right-4 bg-nova-blue/80 text-white px-3 py-1 rounded text-xs font-bold uppercase backdrop-blur-sm z-30">New Nova Brand</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">Trusted by Industry Leaders</p>
+            <div class="flex flex-wrap justify-center gap-12 grayscale opacity-60">
+                <span class="text-2xl font-bold text-slate-800">UNILEVER</span>
+                <span class="text-2xl font-bold text-slate-800">GRAMEENPHONE</span>
+                <span class="text-2xl font-bold text-slate-800">ROBI</span>
+                <span class="text-2xl font-bold text-slate-800">SQUARE</span>
+                <span class="text-2xl font-bold text-slate-800">ACI</span>
+                <span class="text-2xl font-bold text-slate-800">BEXIMCO</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-blue text-center">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Ready to start your project?</h2>
+            <p class="text-blue-100 mb-10 text-lg">Join 150+ satisfied corporate clients in Bangladesh.</p>
+            <a href="contact.html" class="inline-block px-10 py-4 bg-white text-nova-blue font-bold rounded-lg hover:bg-blue-50 transition shadow-lg">
+                Get a Quote
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-nova-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <i class="fa-solid fa-layer-group text-nova-blue"></i> NOVA.
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Helping Bangladeshi businesses thrive in the digital age. Your trusted partner for growth.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Quick Links</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-white transition">Portfolio</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Services</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Digital Marketing</a></li>
+                    <li><a href="#" class="hover:text-white transition">Web Development</a></li>
+                    <li><a href="#" class="hover:text-white transition">SEO Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Contact</h5>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Level 5, Concord Tower, <br>
+                    Gulshan 1, Dhaka 1212.
+                </p>
+                <p class="text-white font-bold">+880 1700 000 000</p>
+                <p class="text-white font-bold">info@novastrategy.bd</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 Nova Strategy. All Rights Reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="project-modal" class="hidden fixed inset-0 bg-black/60 z-[60] flex items-center justify-center p-4 backdrop-blur-sm" onclick="closeModal()">
+        <div class="bg-white w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 bg-white/50 hover:bg-white rounded-full p-2 text-slate-900 transition"><i class="fa-solid fa-xmark text-xl"></i></button>
+            <div class="h-64 overflow-hidden">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+            </div>
+            <div class="p-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <span id="modal-cat" class="px-3 py-1 bg-blue-50 text-nova-blue text-xs font-bold rounded-full uppercase">Category</span>
+                    <span class="text-gray-400 text-sm">2025 Project</span>
+                </div>
+                <h2 id="modal-title" class="text-3xl font-bold text-slate-900 mb-4">Project Title</h2>
+                <div class="grid md:grid-cols-3 gap-8 mb-6 border-y border-gray-100 py-6">
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-bold">Challenge</p>
+                        <p id="modal-challenge" class="text-sm text-slate-700 mt-1">Low engagement on social.</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-bold">Solution</p>
+                        <p id="modal-solution" class="text-sm text-slate-700 mt-1">Video-first strategy.</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-bold">Result</p>
+                        <p id="modal-result" class="text-sm font-bold text-green-600 mt-1">300% ROI</p>
+                    </div>
+                </div>
+                <p id="modal-desc" class="text-nova-gray leading-relaxed mb-8">Description goes here.</p>
+                <a href="contact.html" class="inline-block px-6 py-3 bg-nova-blue text-white font-bold rounded-lg hover:bg-blue-700 transition">Start a project like this</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Filter Logic
+        function filterProjects(cat) {
+            const cards = document.querySelectorAll('.project-card');
+            const btns = document.querySelectorAll('.filter-btn');
+            
+            // Buttons
+            btns.forEach(b => {
+                b.classList.remove('active', 'border-nova-blue');
+                b.classList.add('border-gray-200', 'text-gray-600');
+            });
+            document.getElementById('btn-' + cat).classList.add('active');
+            document.getElementById('btn-' + cat).classList.remove('border-gray-200', 'text-gray-600');
+
+            // Cards
+            cards.forEach(card => {
+                if(cat === 'all' || card.classList.contains(cat)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Modal Logic
+        const projectData = {
+            navana: {
+                title: "Navana Real Estate",
+                cat: "Web Development",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800",
+                challenge: "Old website was slow and not mobile friendly.",
+                solution: "Built a Next.js site with lead capturing forms.",
+                result: "45% increase in qualified leads.",
+                desc: "We completely overhauled the digital presence of Navana, focusing on speed and user experience. The new site allows users to filter properties by location (Uttara, Dhanmondi, etc.) and price range."
+            },
+            pran: {
+                title: "Pran Spice Campaign",
+                cat: "Digital Marketing",
+                img: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=800",
+                challenge: "Low brand awareness in Sylhet region.",
+                solution: "Geo-targeted video ads featuring local influencers.",
+                result: "3.5 Million Reach in 30 days.",
+                desc: "We utilized a mix of Facebook Reels and YouTube ads targeted specifically at the Sylhet division. The campaign focused on the authenticity of the spices."
+            },
+            unimart: {
+                title: "Unimart Online",
+                cat: "Web & App",
+                img: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?q=80&w=800",
+                challenge: "Need for a robust grocery delivery system.",
+                solution: "Custom MERN stack web app with live tracking.",
+                result: "15k Daily Active Users.",
+                desc: "A fully integrated e-commerce solution connecting Unimart's inventory to the web. Features include real-time stock updates, rider tracking, and bKash payment integration."
+            },
+            bistro: {
+                title: "The Dhaka Bistro",
+                cat: "Branding",
+                img: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=800",
+                challenge: "New restaurant needing a distinct identity.",
+                solution: "Modern minimalist logo and interior graphics.",
+                result: "Top 5 Rating on Foodies BD.",
+                desc: "We designed everything from the logo to the menu cards and wall art. The goal was to create an 'Instagrammable' spot for Dhaka's youth."
+            },
+            pathao: {
+                title: "Pathao Food Promo",
+                cat: "Marketing",
+                img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800",
+                challenge: "Decrease in orders during Ramadan afternoons.",
+                solution: "Iftar special discount push notifications.",
+                result: "85k Orders in one week.",
+                desc: "A data-driven campaign using push notifications and SMS marketing to target users right before Iftar time."
+            },
+            apex: {
+                title: "Apex Footwear",
+                cat: "Branding",
+                img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=800",
+                challenge: "Showcase new Eid collection digitally.",
+                solution: "High-fashion digital lookbook.",
+                result: "200+ Assets Created.",
+                desc: "We conducted a 3-day photoshoot to create a premium digital catalog for their Eid collection, used across social media and their website."
+            }
+        };
+
+        function openProject(id) {
+            const data = projectData[id];
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-cat').innerText = data.cat;
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-challenge').innerText = data.challenge;
+            document.getElementById('modal-solution').innerText = data.solution;
+            document.getElementById('modal-result').innerText = data.result;
+            document.getElementById('modal-desc').innerText = data.desc;
+            
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.getElementById('project-modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.getElementById('project-modal').classList.remove('flex');
+        }
+
+        // 3. Comparison Slider
+        function moveSlider(e) {
+            const slider = document.querySelector('.comparison-slider');
+            const rect = slider.getBoundingClientRect();
+            const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+            const percent = (x / rect.width) * 100;
+            
+            document.getElementById('overlay').style.width = percent + "%";
+            document.getElementById('handle').style.left = percent + "%";
+        }
+    </script>
+</body>
+</html>

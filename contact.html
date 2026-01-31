@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Nova Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nova: {
+                            blue: '#2563eb',
+                            dark: '#1e293b',
+                            light: '#f8fafc',
+                            gray: '#64748b',
+                            green: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .form-input { transition: all 0.3s ease; }
+        .form-input:focus { border-color: #2563eb; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1); }
+    </style>
+</head>
+<body class="font-sans text-nova-dark bg-white antialiased">
+
+    <nav class="fixed w-full z-50 top-0 bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight text-nova-blue">
+                <i class="fa-solid fa-layer-group"></i> NOVA.
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-nova-gray">
+                <li><a href="index.html" class="hover:text-nova-blue transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-nova-blue transition">About</a></li>
+                <li><a href="services.html" class="hover:text-nova-blue transition">Services</a></li>
+                <li><a href="work.html" class="hover:text-nova-blue transition">Portfolio</a></li>
+                <li><a href="pricing.html" class="hover:text-nova-blue transition">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nova-blue transition">Insights</a></li>
+            </ul>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="contact.html" class="px-6 py-2.5 bg-nova-blue text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+                    Get Proposal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6 bg-nova-light border-b border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-nova-blue font-bold text-sm bg-blue-50 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block">Let's Connect</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+                Start Your <br> <span class="text-nova-blue">Transformation.</span>
+            </h1>
+            <p class="text-lg text-nova-gray leading-relaxed max-w-2xl mx-auto">
+                Ready to scale? Fill out the form below for a custom proposal within 24 hours. No obligations.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 px-6 bg-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+            
+            <div class="space-y-12">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Corporate HQ</h3>
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-nova-blue shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <p class="font-bold text-slate-900">Dhaka Office</p>
+                            <p class="text-nova-gray text-sm leading-relaxed">Level 5, Concord Tower,<br>Gulshan Avenue, Gulshan 1,<br>Dhaka 1212, Bangladesh.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-nova-blue shrink-0"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <p class="font-bold text-slate-900">Hotline</p>
+                            <p class="text-nova-gray text-sm">+880 1700 000 000</p>
+                            <p class="text-nova-gray text-sm text-xs">(Sun - Thu, 10am - 6pm)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-nova-blue shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <p class="font-bold text-slate-900">Email</p>
+                            <p class="text-nova-gray text-sm">info@novastrategy.bd</p>
+                            <p class="text-nova-gray text-sm">sales@novastrategy.bd</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-64 rounded-xl overflow-hidden shadow-lg border border-gray-100">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.056637042071!2d90.4125!3d23.7806!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c7a0f4b6388f%3A0x2a98345789a23!2sGulshan%201%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1600000000000!5m2!1sen!2sbd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 md:p-10 rounded-2xl shadow-xl border border-gray-100 relative overflow-hidden">
+                <div id="success-msg" class="hidden absolute inset-0 bg-white z-10 flex-col items-center justify-center text-center p-10">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-4xl mb-6 animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-2">Request Received!</h3>
+                    <p class="text-nova-gray mb-8">Thank you for contacting Nova Strategy. Our team will review your requirements and email you a proposal within 24 hours.</p>
+                    <button onclick="resetForm()" class="text-nova-blue font-bold hover:underline">Send another message</button>
+                </div>
+
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Request a Proposal</h3>
+                <p class="text-nova-gray mb-8 text-sm">Tell us about your project goals and timeline.</p>
+                
+                <form id="contactForm" onsubmit="submitForm(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Full Name</label>
+                            <input type="text" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 text-slate-900 focus:outline-none focus:border-nova-blue" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Phone</label>
+                            <input type="tel" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 text-slate-900 focus:outline-none focus:border-nova-blue" placeholder="+880 1XXX...">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Work Email</label>
+                        <input type="email" required class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 text-slate-900 focus:outline-none focus:border-nova-blue" placeholder="name@company.com">
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Service Needed</label>
+                            <select class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 text-slate-900 focus:outline-none focus:border-nova-blue bg-white">
+                                <option>Digital Marketing</option>
+                                <option>Web Development</option>
+                                <option>SEO Services</option>
+                                <option>Branding</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Budget (BDT)</label>
+                            <select class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 text-slate-900 focus:outline-none focus:border-nova-blue bg-white">
+                                <option>20k - 50k</option>
+                                <option>50k - 1 Lakh</option>
+                                <option>1 Lakh - 5 Lakh</option>
+                                <option>5 Lakh+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Project Details</label>
+                        <textarea rows="4" class="form-input w-full px-4 py-3 rounded-lg border border-gray-300 text-slate-900 focus:outline-none focus:border-nova-blue" placeholder="Describe your requirements..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-nova-blue text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+                        Send Request
+                    </button>
+                    
+                    <p class="text-xs text-gray-400 text-center mt-4">
+                        <i class="fa-solid fa-lock mr-1"></i> Your data is secure. We sign NDAs on request.
+                    </p>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-nova-light border-y border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4">Book a Discovery Call</h2>
+            <p class="text-nova-gray mb-10">Skip the email chain. Pick a time that works for you.</p>
+            
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-8 max-w-2xl mx-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-bold text-lg text-slate-800">February 2026</span>
+                    <div class="flex gap-2">
+                        <button class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <button class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <button class="py-3 border border-blue-100 bg-blue-50 text-nova-blue font-bold rounded-lg hover:bg-blue-100 transition text-sm">10:00 AM</button>
+                    <button class="py-3 border border-gray-200 text-slate-600 font-bold rounded-lg hover:border-nova-blue hover:text-nova-blue transition text-sm">11:30 AM</button>
+                    <button class="py-3 border border-gray-200 text-slate-600 font-bold rounded-lg hover:border-nova-blue hover:text-nova-blue transition text-sm">02:00 PM</button>
+                    <button class="py-3 border border-gray-200 text-slate-600 font-bold rounded-lg hover:border-nova-blue hover:text-nova-blue transition text-sm">03:30 PM</button>
+                    <button class="py-3 border border-gray-200 text-slate-600 font-bold rounded-lg hover:border-nova-blue hover:text-nova-blue transition text-sm">04:00 PM</button>
+                    <button class="py-3 border border-gray-200 text-gray-300 font-bold rounded-lg cursor-not-allowed text-sm">Booked</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 text-slate-900">What happens next?</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center relative">
+                <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gray-100 -z-10"></div>
+
+                <div>
+                    <div class="w-24 h-24 bg-white border-2 border-nova-blue rounded-full flex items-center justify-center text-2xl font-bold text-nova-blue mx-auto mb-6 shadow-sm">1</div>
+                    <h4 class="font-bold text-lg mb-2">Analysis</h4>
+                    <p class="text-sm text-nova-gray px-6">We review your request and analyze your current digital presence.</p>
+                </div>
+                <div>
+                    <div class="w-24 h-24 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-gray-400 mx-auto mb-6 shadow-sm">2</div>
+                    <h4 class="font-bold text-lg mb-2">Proposal</h4>
+                    <p class="text-sm text-nova-gray px-6">We send a customized PDF proposal with strategy and pricing.</p>
+                </div>
+                <div>
+                    <div class="w-24 h-24 bg-white border-2 border-gray-200 rounded-full flex items-center justify-center text-2xl font-bold text-gray-400 mx-auto mb-6 shadow-sm">3</div>
+                    <h4 class="font-bold text-lg mb-2">Kickoff</h4>
+                    <p class="text-sm text-nova-gray px-6">Once approved, we sign the SLA and start the onboarding process.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-nova-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <i class="fa-solid fa-layer-group text-nova-blue"></i> NOVA.
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Helping Bangladeshi businesses thrive in the digital age. Your trusted partner for growth.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Quick Links</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-white transition">Portfolio</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Services</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Digital Marketing</a></li>
+                    <li><a href="#" class="hover:text-white transition">Web Development</a></li>
+                    <li><a href="#" class="hover:text-white transition">SEO Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Contact</h5>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Level 5, Concord Tower, <br>
+                    Gulshan 1, Dhaka 1212.
+                </p>
+                <p class="text-white font-bold">+880 1700 000 000</p>
+                <p class="text-white font-bold">info@novastrategy.bd</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 Nova Strategy. All Rights Reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            
+            // Simulate API Call
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "Sending...";
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            setTimeout(() => {
+                document.getElementById('contactForm').classList.add('hidden');
+                document.getElementById('success-msg').classList.remove('hidden');
+                document.getElementById('success-msg').classList.add('flex');
+            }, 1500);
+        }
+
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactForm').classList.remove('hidden');
+            document.getElementById('success-msg').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('flex');
+            
+            // Reset Button
+            const btn = document.querySelector('button[type="submit"]');
+            btn.innerText = "Send Request";
+            btn.disabled = false;
+            btn.classList.remove('opacity-75');
+        }
+    </script>
+</body>
+</html>

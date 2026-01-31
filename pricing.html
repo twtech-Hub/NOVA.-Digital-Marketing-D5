@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Plans | Nova Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nova: {
+                            blue: '#2563eb',
+                            dark: '#1e293b',
+                            light: '#f8fafc',
+                            gray: '#64748b',
+                            green: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .toggle-checkbox:checked { right: 0; border-color: #2563eb; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #2563eb; }
+        
+        .price-card { transition: all 0.3s ease; }
+        .price-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+
+        /* Smooth fade for content switch */
+        .pricing-section { display: none; animation: fadeIn 0.5s; }
+        .pricing-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="font-sans text-nova-dark bg-white antialiased">
+
+    <nav class="fixed w-full z-50 top-0 bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight text-nova-blue">
+                <i class="fa-solid fa-layer-group"></i> NOVA.
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-nova-gray">
+                <li><a href="index.html" class="hover:text-nova-blue transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-nova-blue transition">About</a></li>
+                <li><a href="services.html" class="hover:text-nova-blue transition">Services</a></li>
+                <li><a href="work.html" class="hover:text-nova-blue transition">Portfolio</a></li>
+                <li><a href="pricing.html" class="text-nova-blue">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nova-blue transition">Insights</a></li>
+            </ul>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="contact.html" class="px-6 py-2.5 bg-nova-blue text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+                    Get Proposal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6 bg-nova-light border-b border-gray-200 text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="text-nova-blue font-bold text-sm bg-blue-50 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block">Transparent Costs</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+                Invest in Your Growth.
+            </h1>
+            <p class="text-lg text-nova-gray leading-relaxed max-w-2xl mx-auto">
+                No hidden fees. No "call for price" games. Choose the package that fits your business stage.
+            </p>
+        </div>
+    </header>
+
+    <div class="sticky top-20 z-40 bg-white border-b border-gray-200 shadow-sm py-4">
+        <div class="max-w-7xl mx-auto px-6 flex justify-center">
+            <div class="bg-gray-100 p-1 rounded-lg inline-flex">
+                <button onclick="switchPricing('marketing')" class="px-6 py-2 rounded-md text-sm font-bold transition bg-white text-slate-900 shadow-sm" id="btn-marketing">Digital Marketing (Monthly)</button>
+                <button onclick="switchPricing('web')" class="px-6 py-2 rounded-md text-sm font-bold text-gray-500 hover:text-slate-900 transition" id="btn-web">Web Development (One-Time)</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-20 px-6 bg-nova-light">
+        <div class="max-w-7xl mx-auto">
+            
+            <div id="marketing-pricing" class="pricing-section active">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="price-card bg-white rounded-2xl p-8 border border-gray-200 relative">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">SME Starter</h3>
+                        <p class="text-sm text-nova-gray mb-6">For local shops & F-commerce.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">৳ 25,000</span>
+                            <span class="text-sm text-gray-500">/mo</span>
+                        </div>
+                        <a href="contact.html" class="block w-full py-3 border border-nova-blue text-nova-blue text-center font-bold rounded-lg hover:bg-blue-50 transition mb-8">Choose Plan</a>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> 12 Social Posts</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Basic Ad Management</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Monthly Report</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> 1 Platform (FB)</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card bg-white rounded-2xl p-8 border-2 border-nova-blue relative shadow-xl transform md:-translate-y-4">
+                        <div class="absolute top-0 right-0 bg-nova-blue text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg uppercase">Best Value</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Business Growth</h3>
+                        <p class="text-sm text-nova-gray mb-6">For established brands scaling up.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">৳ 60,000</span>
+                            <span class="text-sm text-gray-500">/mo</span>
+                        </div>
+                        <a href="contact.html" class="block w-full py-3 bg-nova-blue text-white text-center font-bold rounded-lg hover:bg-blue-700 transition mb-8 shadow-lg shadow-blue-500/30">Choose Plan</a>
+                        <ul class="space-y-4 text-sm text-slate-600 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> 20 Social Posts</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> 4 Short Videos (Reels)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> Advanced Ad Funnels</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> 2 Platforms (FB + Insta)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> Bi-Weekly Strategy Call</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card bg-white rounded-2xl p-8 border border-gray-200 relative">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Corporate</h3>
+                        <p class="text-sm text-nova-gray mb-6">For large scale operations.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">৳ 120,000+</span>
+                            <span class="text-sm text-gray-500">/mo</span>
+                        </div>
+                        <a href="contact.html" class="block w-full py-3 border border-nova-blue text-nova-blue text-center font-bold rounded-lg hover:bg-blue-50 transition mb-8">Contact Sales</a>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Daily Content Ops</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Omni-Channel (LinkedIn/YT)</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Dedicated Account Manager</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Crisis Management</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-gray-400 mt-8">* Ad spend budget is separate and paid directly to platforms. Prices excl. VAT.</p>
+            </div>
+
+            <div id="web-pricing" class="pricing-section">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="price-card bg-white rounded-2xl p-8 border border-gray-200 relative">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Business Portfolio</h3>
+                        <p class="text-sm text-nova-gray mb-6">5-Page informational site.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">৳ 40,000</span>
+                            <span class="text-sm text-gray-500">/one-time</span>
+                        </div>
+                        <a href="contact.html" class="block w-full py-3 border border-nova-blue text-nova-blue text-center font-bold rounded-lg hover:bg-blue-50 transition mb-8">Choose Plan</a>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Responsive Design</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Contact Form</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Basic SEO Setup</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> 1 Month Support</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card bg-white rounded-2xl p-8 border-2 border-nova-blue relative shadow-xl transform md:-translate-y-4">
+                        <div class="absolute top-0 right-0 bg-nova-blue text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg uppercase">Popular</div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">E-Commerce Store</h3>
+                        <p class="text-sm text-nova-gray mb-6">Sell products online.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">৳ 80,000</span>
+                            <span class="text-sm text-gray-500">/one-time</span>
+                        </div>
+                        <a href="contact.html" class="block w-full py-3 bg-nova-blue text-white text-center font-bold rounded-lg hover:bg-blue-700 transition mb-8 shadow-lg shadow-blue-500/30">Choose Plan</a>
+                        <ul class="space-y-4 text-sm text-slate-600 font-medium">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> Up to 100 Products</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> bKash/Nagad Integration</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> Order Management Dashboard</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> Courier API Integration</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-nova-blue"></i> 3 Months Support</li>
+                        </ul>
+                    </div>
+
+                    <div class="price-card bg-white rounded-2xl p-8 border border-gray-200 relative">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Custom Software</h3>
+                        <p class="text-sm text-nova-gray mb-6">ERP, CRM, or SaaS.</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-slate-900">Custom</span>
+                            <span class="text-sm text-gray-500">/quote</span>
+                        </div>
+                        <a href="contact.html" class="block w-full py-3 border border-nova-blue text-nova-blue text-center font-bold rounded-lg hover:bg-blue-50 transition mb-8">Get Quote</a>
+                        <ul class="space-y-4 text-sm text-slate-600">
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> MERN Stack / Laravel</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Cloud Hosting Setup</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Advanced Security</li>
+                            <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> 6 Months Support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto overflow-x-auto">
+            <h2 class="text-3xl font-bold text-center mb-16 text-slate-900">Detailed Comparison</h2>
+            <table class="w-full text-left min-w-[800px]">
+                <thead>
+                    <tr class="border-b-2 border-gray-100">
+                        <th class="py-4 px-6 text-sm font-bold text-gray-500 uppercase">Feature</th>
+                        <th class="py-4 px-6 text-sm font-bold text-slate-900">SME Starter</th>
+                        <th class="py-4 px-6 text-sm font-bold text-nova-blue bg-blue-50 rounded-t-lg">Business Growth</th>
+                        <th class="py-4 px-6 text-sm font-bold text-slate-900">Corporate</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm text-slate-700">
+                    <tr class="border-b border-gray-50 hover:bg-gray-50">
+                        <td class="py-4 px-6 font-semibold">Social Platforms</td>
+                        <td class="py-4 px-6">1 (FB)</td>
+                        <td class="py-4 px-6 bg-blue-50/30">2 (FB + IG)</td>
+                        <td class="py-4 px-6">All (FB, IG, LI, YT)</td>
+                    </tr>
+                    <tr class="border-b border-gray-50 hover:bg-gray-50">
+                        <td class="py-4 px-6 font-semibold">Video Content</td>
+                        <td class="py-4 px-6 text-gray-400">-</td>
+                        <td class="py-4 px-6 bg-blue-50/30">4 Reels</td>
+                        <td class="py-4 px-6">8 Reels + 1 OVC</td>
+                    </tr>
+                    <tr class="border-b border-gray-50 hover:bg-gray-50">
+                        <td class="py-4 px-6 font-semibold">Reporting</td>
+                        <td class="py-4 px-6">Monthly PDF</td>
+                        <td class="py-4 px-6 bg-blue-50/30">Bi-Weekly Call</td>
+                        <td class="py-4 px-6">Live Dashboard</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-4 px-6 font-semibold">Support</td>
+                        <td class="py-4 px-6">Email (24h)</td>
+                        <td class="py-4 px-6 bg-blue-50/30">WhatsApp (Priority)</td>
+                        <td class="py-4 px-6">Dedicated Manager</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-dark text-white">
+        <div class="max-w-4xl mx-auto bg-slate-800 rounded-2xl p-8 md:p-12 border border-slate-700 shadow-2xl">
+            <h2 class="text-3xl font-bold mb-8 text-center">Build Your Own Package</h2>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between p-4 bg-slate-700 rounded-lg cursor-pointer hover:bg-slate-600 transition">
+                        <span class="font-semibold">Logo Design</span>
+                        <input type="checkbox" class="w-5 h-5 rounded border-gray-500 text-nova-blue focus:ring-nova-blue bg-slate-800 estimator-check" value="15000">
+                    </label>
+                    <label class="flex items-center justify-between p-4 bg-slate-700 rounded-lg cursor-pointer hover:bg-slate-600 transition">
+                        <span class="font-semibold">Landing Page (One-Page Site)</span>
+                        <input type="checkbox" class="w-5 h-5 rounded border-gray-500 text-nova-blue focus:ring-nova-blue bg-slate-800 estimator-check" value="20000">
+                    </label>
+                    <label class="flex items-center justify-between p-4 bg-slate-700 rounded-lg cursor-pointer hover:bg-slate-600 transition">
+                        <span class="font-semibold">SEO Setup (One-time)</span>
+                        <input type="checkbox" class="w-5 h-5 rounded border-gray-500 text-nova-blue focus:ring-nova-blue bg-slate-800 estimator-check" value="10000">
+                    </label>
+                    <label class="flex items-center justify-between p-4 bg-slate-700 rounded-lg cursor-pointer hover:bg-slate-600 transition">
+                        <span class="font-semibold">Social Media Graphics (10 Pack)</span>
+                        <input type="checkbox" class="w-5 h-5 rounded border-gray-500 text-nova-blue focus:ring-nova-blue bg-slate-800 estimator-check" value="12000">
+                    </label>
+                </div>
+
+                <div class="flex flex-col justify-center items-center text-center space-y-6">
+                    <div>
+                        <p class="text-gray-400 text-sm uppercase tracking-widest mb-2">Estimated One-Time Cost</p>
+                        <p class="text-5xl font-bold text-green-400" id="total-estimate">৳ 0</p>
+                    </div>
+                    <p class="text-xs text-gray-500">*This is an estimate. Final quote may vary.</p>
+                    <a href="contact.html" class="px-8 py-3 bg-white text-slate-900 font-bold rounded-lg hover:bg-gray-100 transition w-full">Request Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-b border-gray-100 text-center">
+        <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">Secure Payment Options</p>
+        <div class="flex flex-wrap justify-center items-center gap-12 grayscale opacity-70">
+            <img src="https://seeklogo.com/images/B/bkash-logo-FBB258B90F-seeklogo.com.png" class="h-8 md:h-12 w-auto" alt="bKash">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Nagad_Logo.svg/1200px-Nagad_Logo.svg.png" class="h-8 md:h-12 w-auto" alt="Nagad">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/1200px-Visa_Inc._logo.svg.png" class="h-6 md:h-8 w-auto" alt="Visa">
+            <div class="text-sm font-bold text-slate-600 border border-gray-300 px-4 py-2 rounded">Bank Transfer (City/BRAC)</div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-light">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Pricing FAQs</h2>
+            <details class="group bg-white p-6 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-slate-800">
+                    Is VAT included in the price?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-nova-gray mt-4 leading-relaxed">No, all prices listed here are exclusive of VAT. As per government regulations, 15% VAT (Mushak 6.3) will be added to the final invoice.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-slate-800">
+                    Can I cancel my monthly package?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-nova-gray mt-4 leading-relaxed">Yes, our retainer contracts operate on a month-to-month basis. You can cancel with a 15-day notice period.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-slate-800">
+                    Do you have a refund policy?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-nova-gray mt-4 leading-relaxed">For web development, if you are not satisfied with the initial design mockups, we offer a 50% refund of the advance payment.</p>
+            </details>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white text-center border-t border-gray-200">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-6">Not sure which plan is right?</h2>
+            <p class="text-nova-gray mb-10 text-lg">Our sales team can audit your business and recommend the perfect solution.</p>
+            <a href="contact.html" class="inline-block px-10 py-4 bg-nova-blue text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-lg">
+                Talk to Sales
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-nova-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <i class="fa-solid fa-layer-group text-nova-blue"></i> NOVA.
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Helping Bangladeshi businesses thrive in the digital age. Your trusted partner for growth.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Quick Links</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-white transition">Portfolio</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Services</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Digital Marketing</a></li>
+                    <li><a href="#" class="hover:text-white transition">Web Development</a></li>
+                    <li><a href="#" class="hover:text-white transition">SEO Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Contact</h5>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Level 5, Concord Tower, <br>
+                    Gulshan 1, Dhaka 1212.
+                </p>
+                <p class="text-white font-bold">+880 1700 000 000</p>
+                <p class="text-white font-bold">info@novastrategy.bd</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 Nova Strategy. All Rights Reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Pricing Switcher
+        function switchPricing(type) {
+            // Buttons
+            document.getElementById('btn-marketing').classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+            document.getElementById('btn-marketing').classList.add('text-gray-500');
+            
+            document.getElementById('btn-web').classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+            document.getElementById('btn-web').classList.add('text-gray-500');
+
+            document.getElementById('btn-' + type).classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+            document.getElementById('btn-' + type).classList.remove('text-gray-500');
+
+            // Content
+            document.querySelectorAll('.pricing-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(type + '-pricing').classList.add('active');
+        }
+
+        // 2. Cost Estimator
+        const checkboxes = document.querySelectorAll('.estimator-check');
+        const totalDisplay = document.getElementById('total-estimate');
+
+        checkboxes.forEach(box => {
+            box.addEventListener('change', () => {
+                let total = 0;
+                checkboxes.forEach(b => {
+                    if(b.checked) total += parseInt(b.value);
+                });
+                totalDisplay.innerText = '৳ ' + total.toLocaleString();
+            });
+        });
+    </script>
+</body>
+</html>

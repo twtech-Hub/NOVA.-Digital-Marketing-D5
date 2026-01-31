@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Nova Strategy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nova: {
+                            blue: '#2563eb',
+                            dark: '#1e293b',
+                            light: '#f8fafc',
+                            gray: '#64748b',
+                            green: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth Scroll Padding for Sticky Nav */
+        html { scroll-padding-top: 100px; }
+        
+        .sub-nav-link.active { color: #2563eb; border-bottom: 2px solid #2563eb; background: #eff6ff; }
+        
+        .accordion-content { transition: max-height 0.3s ease-out; max-height: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 500px; }
+        
+        .check-list li { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.9rem; color: #475569; }
+        .check-list li i { color: #10b981; }
+    </style>
+</head>
+<body class="font-sans text-nova-dark bg-white antialiased">
+
+    <nav class="fixed w-full z-50 top-0 bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-2xl font-bold tracking-tight text-nova-blue">
+                <i class="fa-solid fa-layer-group"></i> NOVA.
+            </a>
+            <ul class="hidden lg:flex items-center gap-8 text-sm font-semibold text-nova-gray">
+                <li><a href="index.html" class="hover:text-nova-blue transition">Home</a></li>
+                <li><a href="about.html" class="hover:text-nova-blue transition">About</a></li>
+                <li><a href="services.html" class="text-nova-blue">Services</a></li>
+                <li><a href="work.html" class="hover:text-nova-blue transition">Portfolio</a></li>
+                <li><a href="pricing.html" class="hover:text-nova-blue transition">Pricing</a></li>
+                <li><a href="blog.html" class="hover:text-nova-blue transition">Insights</a></li>
+            </ul>
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="contact.html" class="px-6 py-2.5 bg-nova-blue text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition shadow-lg shadow-blue-500/30">
+                    Get Proposal
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-16 px-6 bg-nova-light border-b border-gray-200">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-nova-blue font-bold text-sm bg-blue-50 px-4 py-1.5 rounded-full uppercase tracking-wider mb-6 inline-block">Scope of Work</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+                Comprehensive Solutions for <br> <span class="text-nova-blue">Modern Business.</span>
+            </h1>
+            <p class="text-lg text-nova-gray leading-relaxed max-w-2xl mx-auto">
+                We simplify the digital landscape. From generating leads to building enterprise software, we provide end-to-end services tailored for the Bangladeshi market.
+            </p>
+        </div>
+    </header>
+
+    <div class="sticky top-20 z-40 bg-white border-b border-gray-200 shadow-sm hidden md:block">
+        <div class="max-w-7xl mx-auto px-6">
+            <ul class="flex justify-center gap-8 text-sm font-bold text-slate-500">
+                <li><a href="#marketing" class="sub-nav-link py-4 px-4 block hover:text-nova-blue transition">Digital Marketing</a></li>
+                <li><a href="#development" class="sub-nav-link py-4 px-4 block hover:text-nova-blue transition">Web Development</a></li>
+                <li><a href="#branding" class="sub-nav-link py-4 px-4 block hover:text-nova-blue transition">Creative Branding</a></li>
+                <li><a href="#consulting" class="sub-nav-link py-4 px-4 block hover:text-nova-blue transition">Consultancy</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <section id="marketing" class="py-24 px-6 scroll-mt-32">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+            <div>
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-nova-blue text-2xl mb-6">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Performance Marketing</h2>
+                <p class="text-nova-gray mb-8 leading-relaxed">
+                    We don't just "boost" posts. We build sales funnels. Using Meta Ads Manager and Google Ads, we target specific demographics in Dhaka, Chittagong, and beyond to ensure high ROAS (Return on Ad Spend).
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 transition font-bold text-slate-700" onclick="toggleAccordion(this)">
+                            Social Media Management
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div class="accordion-content bg-white">
+                            <div class="p-4">
+                                <ul class="check-list">
+                                    <li><i class="fa-solid fa-check"></i> 12-15 Static Designs per month</li>
+                                    <li><i class="fa-solid fa-check"></i> Bengali & English Copywriting</li>
+                                    <li><i class="fa-solid fa-check"></i> Community Management (Reply to comments)</li>
+                                    <li><i class="fa-solid fa-check"></i> Monthly Performance Report</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 transition font-bold text-slate-700" onclick="toggleAccordion(this)">
+                            PPC & Lead Generation
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div class="accordion-content bg-white">
+                            <div class="p-4">
+                                <ul class="check-list">
+                                    <li><i class="fa-solid fa-check"></i> Google Search Ads (High Intent)</li>
+                                    <li><i class="fa-solid fa-check"></i> Facebook Lead Forms (Real Estate/Edu)</li>
+                                    <li><i class="fa-solid fa-check"></i> Retargeting Pixel Setup</li>
+                                    <li><i class="fa-solid fa-check"></i> A/B Testing Creatives</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button class="w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 transition font-bold text-slate-700" onclick="toggleAccordion(this)">
+                            Search Engine Optimization (SEO)
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div class="accordion-content bg-white">
+                            <div class="p-4">
+                                <ul class="check-list">
+                                    <li><i class="fa-solid fa-check"></i> Local SEO (Google Maps Ranking)</li>
+                                    <li><i class="fa-solid fa-check"></i> Technical Audit & Fixes</li>
+                                    <li><i class="fa-solid fa-check"></i> Backlink Strategy</li>
+                                    <li><i class="fa-solid fa-check"></i> Content Optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 rounded-2xl p-8 border border-blue-100 flex items-center justify-center">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/social-media-marketing-4160029-3449012.png" alt="Marketing Illustration" class="w-full max-w-md mix-blend-multiply opacity-90">
+            </div>
+        </div>
+    </section>
+
+    <section id="development" class="py-24 px-6 bg-nova-light scroll-mt-32">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+            <div class="order-2 lg:order-1 bg-white rounded-2xl p-8 border border-gray-200 flex items-center justify-center shadow-sm">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/web-development-2974925-2477356.png" alt="Web Dev Illustration" class="w-full max-w-md opacity-90">
+            </div>
+            
+            <div class="order-1 lg:order-2">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600 text-2xl mb-6">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Web & Software</h2>
+                <p class="text-nova-gray mb-8 leading-relaxed">
+                    Your website is your digital HQ. We build fast, secure, and mobile-responsive websites tailored for the Bangladeshi market context (slow internet optimization, local payment gateways).
+                </p>
+                
+                <div class="space-y-4">
+                    <div class="border border-gray-200 rounded-lg overflow-hidden bg-white">
+                        <button class="w-full flex justify-between items-center p-4 bg-white hover:bg-gray-50 transition font-bold text-slate-700" onclick="toggleAccordion(this)">
+                            Corporate Websites
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50">
+                            <div class="p-4">
+                                <ul class="check-list">
+                                    <li><i class="fa-solid fa-check"></i> 5-10 Page Business Portfolio</li>
+                                    <li><i class="fa-solid fa-check"></i> Contact Form Integration</li>
+                                    <li><i class="fa-solid fa-check"></i> Live Chat (Messenger/WhatsApp)</li>
+                                    <li><i class="fa-solid fa-check"></i> 1 Year Free Maintenance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg overflow-hidden bg-white">
+                        <button class="w-full flex justify-between items-center p-4 bg-white hover:bg-gray-50 transition font-bold text-slate-700" onclick="toggleAccordion(this)">
+                            E-Commerce Solutions
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50">
+                            <div class="p-4">
+                                <ul class="check-list">
+                                    <li><i class="fa-solid fa-check"></i> WooCommerce or Shopify</li>
+                                    <li><i class="fa-solid fa-check"></i> bKash/Nagad/SSLCommerz Integration</li>
+                                    <li><i class="fa-solid fa-check"></i> Inventory Management System</li>
+                                    <li><i class="fa-solid fa-check"></i> Pathao/RedX Courier API</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg overflow-hidden bg-white">
+                        <button class="w-full flex justify-between items-center p-4 bg-white hover:bg-gray-50 transition font-bold text-slate-700" onclick="toggleAccordion(this)">
+                            Custom Software (ERP/CRM)
+                            <i class="fa-solid fa-chevron-down text-sm"></i>
+                        </button>
+                        <div class="accordion-content bg-gray-50">
+                            <div class="p-4">
+                                <ul class="check-list">
+                                    <li><i class="fa-solid fa-check"></i> HR Management Systems</li>
+                                    <li><i class="fa-solid fa-check"></i> Accounts & Billing Software</li>
+                                    <li><i class="fa-solid fa-check"></i> Cloud Database Setup</li>
+                                    <li><i class="fa-solid fa-check"></i> Secure Employee Login</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="branding" class="py-24 px-6 scroll-mt-32">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16">
+            <div>
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600 text-2xl mb-6">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Creative Branding</h2>
+                <p class="text-nova-gray mb-8 leading-relaxed">
+                    First impressions matter. We design professional identities that convey trust and authority. Whether you are a new startup or an established group of companies.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 border border-gray-200 rounded-xl hover:border-purple-500 transition group cursor-default">
+                        <i class="fa-solid fa-vector-square text-2xl text-gray-300 group-hover:text-purple-500 mb-4"></i>
+                        <h4 class="font-bold text-slate-800">Logo Design</h4>
+                        <p class="text-xs text-gray-500 mt-1">Vector format, Guidelines</p>
+                    </div>
+                    <div class="p-6 border border-gray-200 rounded-xl hover:border-purple-500 transition group cursor-default">
+                        <i class="fa-solid fa-box text-2xl text-gray-300 group-hover:text-purple-500 mb-4"></i>
+                        <h4 class="font-bold text-slate-800">Packaging</h4>
+                        <p class="text-xs text-gray-500 mt-1">Labels, Boxes, Print</p>
+                    </div>
+                    <div class="p-6 border border-gray-200 rounded-xl hover:border-purple-500 transition group cursor-default">
+                        <i class="fa-solid fa-video text-2xl text-gray-300 group-hover:text-purple-500 mb-4"></i>
+                        <h4 class="font-bold text-slate-800">OVC Production</h4>
+                        <p class="text-xs text-gray-500 mt-1">Short Ads, Explainer Videos</p>
+                    </div>
+                    <div class="p-6 border border-gray-200 rounded-xl hover:border-purple-500 transition group cursor-default">
+                        <i class="fa-solid fa-file-powerpoint text-2xl text-gray-300 group-hover:text-purple-500 mb-4"></i>
+                        <h4 class="font-bold text-slate-800">Company Profile</h4>
+                        <p class="text-xs text-gray-500 mt-1">PDFs, Pitch Decks</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-purple-50 rounded-2xl p-8 border border-purple-100 flex items-center justify-center">
+                <img src="https://cdni.iconscout.com/illustration/premium/thumb/graphic-design-3678393-3061732.png" alt="Branding Illustration" class="w-full max-w-md mix-blend-multiply opacity-90">
+            </div>
+        </div>
+    </section>
+
+    <section id="consulting" class="py-24 px-6 bg-nova-dark text-white scroll-mt-32">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">Strategic Consultancy</h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-12">
+                Sometimes you don't need a service, you need a plan. Our senior consultants work with C-level executives to map out digital transformation.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition">
+                    <h4 class="font-bold text-xl mb-2">Digital Audit</h4>
+                    <p class="text-sm text-gray-400">We analyze your current social media, website, and ad spend to find leaks and opportunities.</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition">
+                    <h4 class="font-bold text-xl mb-2">Training</h4>
+                    <p class="text-sm text-gray-400">Corporate training workshops for your in-house marketing team on latest digital trends.</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition">
+                    <h4 class="font-bold text-xl mb-2">Growth Roadmap</h4>
+                    <p class="text-sm text-gray-400">A 6-12 month detailed plan to scale your revenue using digital channels.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-8">Technologies We Use</p>
+            <div class="flex flex-wrap justify-center gap-10 grayscale opacity-70">
+                <i class="fa-brands fa-wordpress text-4xl"></i>
+                <i class="fa-brands fa-shopify text-4xl"></i>
+                <i class="fa-brands fa-react text-4xl"></i>
+                <i class="fa-brands fa-laravel text-4xl"></i>
+                <i class="fa-brands fa-figma text-4xl"></i>
+                <i class="fa-brands fa-google text-4xl"></i>
+                <i class="fa-brands fa-meta text-4xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">The Nova Standard</h2>
+                <p class="text-nova-gray mt-2">Our quality control process.</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="p-6 border-l-4 border-nova-blue bg-blue-50/50">
+                    <span class="text-4xl font-bold text-blue-200">01</span>
+                    <h4 class="font-bold text-slate-900 mt-2">Briefing</h4>
+                    <p class="text-xs text-gray-500 mt-1">We collect detailed requirements and business goals.</p>
+                </div>
+                <div class="p-6 border-l-4 border-green-500 bg-green-50/50">
+                    <span class="text-4xl font-bold text-green-200">02</span>
+                    <h4 class="font-bold text-slate-900 mt-2">Planning</h4>
+                    <p class="text-xs text-gray-500 mt-1">Strategic timeline and resource allocation.</p>
+                </div>
+                <div class="p-6 border-l-4 border-purple-500 bg-purple-50/50">
+                    <span class="text-4xl font-bold text-purple-200">03</span>
+                    <h4 class="font-bold text-slate-900 mt-2">Execution</h4>
+                    <p class="text-xs text-gray-500 mt-1">Development and design with weekly updates.</p>
+                </div>
+                <div class="p-6 border-l-4 border-slate-500 bg-gray-50">
+                    <span class="text-4xl font-bold text-gray-300">04</span>
+                    <h4 class="font-bold text-slate-900 mt-2">Delivery</h4>
+                    <p class="text-xs text-gray-500 mt-1">Final testing, handover, and training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-nova-light">
+        <div class="max-w-3xl mx-auto space-y-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-slate-900">Service FAQs</h2>
+            <details class="group bg-white p-6 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-slate-800">
+                    Do you provide domain and hosting?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-nova-gray mt-4 leading-relaxed">Yes, we can procure .com or .bd domains and provide high-speed hosting servers located in Singapore or USA for optimal speed.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-slate-800">
+                    Do you take care of ad budget payments?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-nova-gray mt-4 leading-relaxed">We can manage the payments if you don't have a dual-currency card. We charge a standard service fee + 15% VAT on the ad spend as per Bangladesh Bank regulations.</p>
+            </details>
+            <details class="group bg-white p-6 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-slate-800">
+                    Will I get a dedicated account manager?
+                    <i class="fa-solid fa-chevron-down text-sm transition group-open:rotate-180"></i>
+                </summary>
+                <p class="text-sm text-nova-gray mt-4 leading-relaxed">Yes, all retainer clients get a dedicated Account Manager who is available via WhatsApp and Phone during office hours.</p>
+            </details>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white text-center border-t border-gray-200">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-6">Need a custom solution?</h2>
+            <p class="text-nova-gray mb-10 text-lg">Not sure which service fits you? Let's have a 15-minute discovery call.</p>
+            <a href="contact.html" class="inline-block px-10 py-4 bg-nova-blue text-white font-bold rounded-lg hover:bg-blue-700 transition shadow-lg">
+                Book Consultation
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-nova-dark text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 text-2xl font-bold mb-6">
+                    <i class="fa-solid fa-layer-group text-nova-blue"></i> NOVA.
+                </a>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Helping Bangladeshi businesses thrive in the digital age. Your trusted partner for growth.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Quick Links</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-white transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-white transition">Portfolio</a></li>
+                    <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Services</h5>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Digital Marketing</a></li>
+                    <li><a href="#" class="hover:text-white transition">Web Development</a></li>
+                    <li><a href="#" class="hover:text-white transition">SEO Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Graphic Design</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-6">Contact</h5>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                    Level 5, Concord Tower, <br>
+                    Gulshan 1, Dhaka 1212.
+                </p>
+                <p class="text-white font-bold">+880 1700 000 000</p>
+                <p class="text-white font-bold">info@novastrategy.bd</p>
+            </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>&copy; 2026 Nova Strategy. All Rights Reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Accordion Logic
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Close others (Optional - keeps it clean)
+            document.querySelectorAll('.accordion-content').forEach(c => {
+                if (c !== content) {
+                    c.classList.remove('open');
+                    c.previousElementSibling.querySelector('i').classList.remove('rotate-180');
+                }
+            });
+
+            // Toggle current
+            content.classList.toggle('open');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // 2. ScrollSpy for Sticky Nav
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.sub-nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
